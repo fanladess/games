@@ -42,8 +42,10 @@
 | Графика | терминал ANSI, canvas |
 | Ввод | клавиатура, мышь, touch |
 
-set PATH=C:\msys64\ucrt64\bin;C:\msys64\usr\bin;%PATH%
+set "PATH=C:\msys64\ucrt64\bin;%PATH%;C:\Program Files\Git\usr\bin"
 cd C:\games
 xxd -i logic/pong.lua core/pong_lua.h
+g++ --version
+
 g++ -std=c++17 -O2 -static core/script.cpp core/game.cpp platform/term.cpp -o pong.exe
 pong.exe
