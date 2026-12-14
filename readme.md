@@ -41,3 +41,7 @@
 | ОС, 3 категории | Unix, Windows, Web |
 | Графика | терминал ANSI, canvas |
 | Ввод | клавиатура, мышь, touch |
+
+pacman -S make mingw-w64-ucrt-x86_64-gcc vim
+cd /c/games-main
+make CXX=g++
