@@ -1,0 +1,7 @@
+pong
+*.exe
+test_runner
+fuzzer
+core/pong_fs.h
+web/pong.js
+web/pong.wasm
