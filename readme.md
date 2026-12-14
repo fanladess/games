@@ -42,6 +42,8 @@
 | Графика | терминал ANSI, canvas |
 | Ввод | клавиатура, мышь, touch |
 
+C:\msys64\usr\bin\bash.exe -lc "pacman -S --noconfirm mingw-w64-ucrt-x86_64-gcc"
+
 set "PATH=C:\msys64\ucrt64\bin;%PATH%;C:\Program Files\Git\usr\bin"
 cd C:\games
 xxd -i logic/pong.lua core/pong_lua.h
