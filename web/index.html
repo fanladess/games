@@ -34,7 +34,7 @@ createPong().then(m => {
     for (let y = 0; y < 40; y++) for (let x = 0; x < 40; x++) {
       ctx.fillStyle = colors[m._web_pixel(x, y)]; ctx.fillRect(x, y, 1, 1);
     }
-    s.textContent = get('sl') + ' : ' + get('sr') + (get('over?') ? '  GAME OVER' : '');
+    s.textContent = get('sl') + ' : ' + get('sr') + (get('over') ? '  GAME OVER' : '');
   }, 70);
 });
 function beep() {

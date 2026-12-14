@@ -2,6 +2,6 @@ pong
 *.exe
 test_runner
 fuzzer
-core/pong_fs.h
+core/pong_lua.h
 web/pong.js
 web/pong.wasm

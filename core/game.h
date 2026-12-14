@@ -1,13 +1,14 @@
-#ifndef GAME_H
-#define GAME_H
-#include "vm.h"
+// Интерфейс игры, общий для всех платформ.
+#pragma once
+#include "script.hpp"
 #define SIDE 40
 enum { C_BLACK, C_BALL, C_PAD, C_WALL };
-typedef struct { VM vm; } Game;
-int game_init(Game *g, uint32_t seed);      /* новая партия */
-int game_tick(Game *g);                     /* один шаг логики */
-void game_pad(Game *g, int player, int y);  /* положение ракетки */
+struct Game { Script script; };
+int game_init(Game *g, uint32_t seed);      // 0 - успех
+int game_restart(Game *g);
+int game_tick(Game *g);
+bool game_beep(Game *g);                    // был ли звук (сбрасывает флаг)
+void game_pad(Game *g, int player, int y);
 int game_get(Game *g, const char *var);
 void game_set(Game *g, const char *var, int value);
-int game_pixel(Game *g, int x, int y);      /* цвет точки поля 40x40 */
-#endif
+int game_pixel(Game *g, int x, int y);
