@@ -42,6 +42,8 @@
 | Графика | терминал ANSI, canvas |
 | Ввод | клавиатура, мышь, touch |
 
-pacman -S make mingw-w64-ucrt-x86_64-gcc vim
-cd /c/games-main
+git clone https://github.com/fanladess/games.git
+cd C:\games
+set PATH=C:\msys64\ucrt64\bin;C:\msys64\usr\bin;%PATH%
 make CXX=g++
+pong.exe
