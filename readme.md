@@ -43,12 +43,9 @@
 | Ввод | клавиатура, мышь, touch |
 
 cd C:\pinpong
-set PATH=C:\РКПС\mingw64\bin;%PATH%
+set PATH=C:\msys64\ucrt64\bin;%PATH%
 gcc --version
-
 set SDL=C:\SDL3\SDL3-3.4.18\x86_64-w64-mingw32
 gcc -std=c11 -O2 -DMAKE_LIB main.c C:\lua\onelua.c -o program.exe -IC:\lua -I%SDL%\include -L%SDL%\lib -lSDL3 -lm
 copy %SDL%\bin\SDL3.dll .
 program.exe
-
-for /d %i in (C:\*) do @if exist "%i\mingw64\bin\gcc.exe" echo %i
