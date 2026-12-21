@@ -43,3 +43,17 @@
 | Ввод | клавиатура, мышь, touch |
 
 curl -L -o %TEMP%\sdl3.tar.gz https://github.com/libsdl-org/SDL/releases/download/release-3.4.18/SDL3-devel-3.4.18-mingw.tar.gz
+mkdir C:\SDL3
+tar -xf %TEMP%\sdl3.tar.gz -C C:\SDL3
+curl -L -o %TEMP%\lua.tar.gz https://github.com/lua/lua/archive/refs/tags/v5.4.7.tar.gz
+tar -xf %TEMP%\lua.tar.gz -C C:\
+
+dir C:\SDL3\SDL3-3.4.18\x86_64-w64-mingw32\include\SDL3\SDL.h
+dir C:\lua-5.4.7\onelua.c
+
+set GCC=C:\msys64\ucrt64\bin\gcc.exe
+cd C:\pinpong
+set SDL=C:\SDL3\SDL3-3.4.18\x86_64-w64-mingw32
+"%GCC%" -std=c11 -O2 -DMAKE_LIB main.c C:\lua-5.4.7\onelua.c -o program.exe -IC:\lua-5.4.7 -I%SDL%\include -L%SDL%\lib -lSDL3 -lm
+copy %SDL%\bin\SDL3.dll .
+program.exe
