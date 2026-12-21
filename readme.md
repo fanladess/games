@@ -42,9 +42,8 @@
 | Графика | терминал ANSI, canvas |
 | Ввод | клавиатура, мышь, touch |
 
-set "PATH=C:\Users\Имя\Downloads\w64devkit\bin;%PATH%;C:\Program Files\Git\usr\bin"
-cd C:\games
-g++ --version
-xxd -i logic/pong.lua core/pong_lua.h
-g++ -std=c++17 -O2 -static core/script.cpp core/game.cpp platform/term.cpp -o pong.exe
-pong.exe
+set PATH=C:\msys64\ucrt64\bin;%PATH%
+set SDL=C:\SDL3\SDL3-3.4.18\x86_64-w64-mingw32
+gcc -std=c11 -O2 -DMAKE_LIB main.c C:\lua-5.4.7\onelua.c -o program.exe -IC:\lua-5.4.7 -I%SDL%\include -L%SDL%\lib -lSDL3 -lm
+copy %SDL%\bin\SDL3.dll .
+program.exe
