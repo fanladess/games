@@ -6,6 +6,11 @@ else
 PLATFORM = linux
 endif
 
+ifeq ($(PLATFORM),WEB)
+emcc -O2 -w main.c C:\lua\onelua.c -DMAKE_LIB -IC:\lua --use-port=sdl3 --preload-file game.lua -o web\index.html
+%EMSDK_PYTHON% -m http.server -d web 8000
+endif
+
 ifeq ($(PLATFORM),windows)
 ifeq ($(origin CC),default)
 CC = C:/RKPS/mingw64/bin/gcc.exe
