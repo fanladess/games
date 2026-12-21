@@ -22,6 +22,14 @@ CLEAN = rm -rf program web
 CFLAGS += -DLUA_USE_POSIX
 endif
 
+ifeq ($(PLATFORM),linux)
+sudo apt update
+sudo apt install libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev
+sudo dnf install SDL2-devel SDL2_image-devel SDL2_mixer-devel SDL2_ttf-devel
+sudo pacman -S sdl2 sdl2_image sdl2_mixer sdl2_ttf
+gcc main.c $(sdl2-config --cflags --libs) -o app
+endif
+
 ifdef SDL
 SDL_CFLAGS = -I$(SDL)/include
 SDL_LIBS = -L$(SDL)/lib -lSDL3
