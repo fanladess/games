@@ -20,9 +20,6 @@ ifeq ($(PLATFORM),linux)
 TARGET = program
 CLEAN = rm -rf program web
 CFLAGS += -DLUA_USE_POSIX
-endif
-
-ifeq ($(PLATFORM),linux)
 sudo apt update
 sudo apt install libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev
 sudo dnf install SDL2-devel SDL2_image-devel SDL2_mixer-devel SDL2_ttf-devel
