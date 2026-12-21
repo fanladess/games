@@ -42,12 +42,4 @@
 | Графика | терминал ANSI, canvas |
 | Ввод | клавиатура, мышь, touch |
 
-"C:\РКПС\mingw64\bin\gcc.exe" --version
-
-cd C:\pinpong
-set SDL=C:\SDL3\SDL3-3.4.18\x86_64-w64-mingw32
-"C:\РКПС\mingw64\bin\gcc.exe" -std=c11 -O2 -DMAKE_LIB main.c C:\lua\onelua.c -o program.exe -IC:\lua -I%SDL%\include -L%SDL%\lib -lSDL3 -lm
-copy %SDL%\bin\SDL3.dll .
-program.exe
-
-C:\msys64\ucrt64\bin\gcc.exe --version
+curl -L -o %TEMP%\sdl3.tar.gz https://github.com/libsdl-org/SDL/releases/download/release-3.4.18/SDL3-devel-3.4.18-mingw.tar.gz
